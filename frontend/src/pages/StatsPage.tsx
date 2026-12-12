@@ -59,6 +59,11 @@ import {
   type SortKey,
 } from '@/utils/statsMetrics'
 import type { TimeEntry } from '@/db/types'
+import {
+  OPEN_STATS_MONTH_EVENT,
+  clearOpenStatsMonth,
+  consumeOpenStatsMonth,
+} from '@/lib/statsIntent'
 import { cn } from '@/lib/utils'
 
 type PeriodMode = 'all' | 'month' | 'day' | 'range'
@@ -269,6 +274,29 @@ export function StatsPage() {
   useEffect(() => {
     void reload()
   }, [reload])
+
+  const openCurrentMonth = useCallback(() => {
+    const n = currentYearMonth()
+    setYear(n.year)
+    setMonth(n.month)
+    setMode('month')
+    setSelectedDay(null)
+    setRangeFrom(null)
+    setRangeTo(null)
+    setRangePicking('from')
+  }, [])
+
+  useEffect(() => {
+    if (consumeOpenStatsMonth()) openCurrentMonth()
+    const onOpen = () => {
+      clearOpenStatsMonth()
+      openCurrentMonth()
+    }
+    window.addEventListener(OPEN_STATS_MONTH_EVENT, onOpen)
+    return () => {
+      window.removeEventListener(OPEN_STATS_MONTH_EVENT, onOpen)
+    }
+  }, [openCurrentMonth])
 
   const monthBound = useMemo(() => monthBounds(year, month), [year, month])
 

@@ -26,6 +26,7 @@ export const be: Record<MessageKey, string> = {
   'home.starting': 'Запуск…',
   'home.manual': 'Уручную',
   'home.startError': 'Не атрымалася запусціць',
+  'home.monthEarnedAria': 'Зароблена за месяц: {{amount}}',
   'home.active': 'Актыўныя',
   'home.activeEmpty': 'Няма актыўных таймераў — націсніце «ЛЕЕЕТСГО».',
   'home.completedToday': 'Сёння завершана',

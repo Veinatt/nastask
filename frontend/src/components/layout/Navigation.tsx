@@ -1,11 +1,13 @@
 import { cn } from '@/lib/utils'
 import { useI18n } from '@/hooks/useI18n'
+import { useMonthEarned } from '@/hooks/useMonthEarned'
 import { NAV_ITEMS } from '@/components/layout/navItems'
 import { useAppTab, type AppTab } from '@/components/layout/AppTabContext'
 import { useMemoryOpen } from '@/components/memory/MemoryOpenContext'
 import { SyncStatusIcon } from '@/components/layout/SyncStatusBanner'
 import { useTripleTap } from '@/hooks/useTripleTap'
 import { MobileDock } from '@/components/layout/MobileDock'
+import { requestOpenStatsMonth } from '@/lib/statsIntent'
 
 /** Brand gradient only — size comes from parent / inline style / text-* class.
  *  `.logo` in index.css paints primary → brand-end (both from --brand-*). */
@@ -26,6 +28,12 @@ export function Navigation({ className }: Props) {
   const { tab, setTab } = useAppTab()
   const { openMemory } = useMemoryOpen()
   const onLogoTap = useTripleTap(openMemory)
+  const { label: monthEarnedLabel } = useMonthEarned()
+
+  const openMonthStats = () => {
+    requestOpenStatsMonth()
+    setTab('/stats')
+  }
 
   return (
     <div className={cn(className)}>
@@ -67,7 +75,15 @@ export function Navigation({ className }: Props) {
         </div>
         <button
           type="button"
-          className="relative ml-auto inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-[hsl(var(--primary)/var(--a-wash))] hover:text-primary-soft"
+          className="ml-auto inline-flex max-w-[45%] cursor-pointer items-center justify-center rounded-lg px-2 py-1.5 text-sm font-bold tabular-nums tracking-tight text-primary-soft sm:text-base"
+          aria-label={t('home.monthEarnedAria', { amount: monthEarnedLabel })}
+          onClick={openMonthStats}
+        >
+          <span className="truncate">{monthEarnedLabel}</span>
+        </button>
+        <button
+          type="button"
+          className="relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-[hsl(var(--primary)/var(--a-wash))] hover:text-primary-soft"
           aria-label="1 новое сообщение"
           onClick={() => {
             window.dispatchEvent(new Event('open-postcard'))

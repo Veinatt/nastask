@@ -24,6 +24,7 @@ export const ru = {
   'home.starting': 'Запуск…',
   'home.manual': 'Вручную',
   'home.startError': 'Не удалось стартовать',
+  'home.monthEarnedAria': 'Заработано за месяц: {{amount}}',
   'home.active': 'Активные',
   'home.activeEmpty': 'Нет активных таймеров — нажмите «ЛЕЕЕТСГО».',
   'home.completedToday': 'Сегодня завершено',
